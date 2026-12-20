@@ -26,3 +26,60 @@ body.calm:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.0
 @keyframes sl{to{transform:translateX(-300px)}}@keyframes tw{50%{opacity:.35}}@keyframes dr{to{transform:translateX(120px)}}
 .sl{animation:sl 3s linear infinite}.sl2{animation:sl 7s linear infinite}.tw{animation:tw 3.5s ease-in-out infinite}.dr{animation:dr 60s linear infinite alternate}
 @media(prefers-reduced-motion:reduce){.sl,.sl2,.tw,.dr{animation:none}}
+
+/* ---- additions: footer link, hints, mini player, credits ---- */
+footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.hint{color:var(--mute);font-size:13px;margin-top:8px;min-height:1.3em;text-align:center}
+.pl li.empty{color:var(--mute)}
+#mini{position:fixed;left:14px;bottom:14px;z-index:20;display:flex;align-items:center;gap:8px;max-width:min(260px,calc(100vw - 28px));padding:6px 16px 6px 7px;background:#150f1f;border:1px solid rgba(255,255,255,.12);border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+#mini[hidden]{display:none}
+#mini button{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:#f2b36b;color:#2a1a1f;font-size:13px;cursor:pointer}
+#mini span{font-size:13px;color:#efe6dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.credits{list-style:none;padding:0;margin:0 0 18px}.credits li{padding:9px 0;border-bottom:1px solid var(--line)}.credits small{color:var(--mute)}.credits a{color:var(--am)}
+#credits h2{margin-top:6px}
+
+/* ---- store shelf ---- */
+.shelf{display:grid;gap:30px;padding:6px 2px 0}
+.board{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 12px;border-bottom:12px solid #5b3d57;box-shadow:0 16px 16px -12px rgba(0,0,0,.6)}
+.board:after{content:"";position:absolute;left:-6px;right:-6px;bottom:-12px;height:4px;background:#74506d;border-radius:2px}
+.slot{position:relative;aspect-ratio:5/3}
+.slot:not(.full):before{content:"";position:absolute;inset:16% 24% 4%;border:1px dashed rgba(255,255,255,.14);border-radius:10px}
+.thing{position:absolute;inset:0;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.thing svg{display:block;width:100%;height:100%;overflow:visible;transform:translateY(calc(var(--b,0)*1%));filter:drop-shadow(0 6px 5px rgba(0,0,0,.4));transition:filter .2s}
+.thing:hover svg{filter:drop-shadow(0 6px 5px rgba(0,0,0,.4)) brightness(1.1)}
+.thing .body,.thing .reel,.thing .disc,.thing .peel,.thing .steam path{transform-box:fill-box;transform-origin:center}
+.steam path{fill:none;stroke:#e3d0b4;stroke-width:3;stroke-linecap:round;opacity:0}
+.thing.drop{animation:drop .9s cubic-bezier(.3,.7,.4,1) both}
+.thing.out{animation:out .35s ease-in forwards}
+@keyframes drop{0%{transform:translateY(-150%) rotate(-8deg);opacity:0}45%{opacity:1}58%{transform:translateY(0)}72%{transform:translateY(-7%)}86%{transform:translateY(0)}93%{transform:translateY(-1.5%)}100%{transform:translateY(0)}}
+@keyframes out{to{opacity:0;transform:translateY(12px) scale(.96)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinslow{to{transform:rotate(900deg)}}
+.act-cassette .body{animation:eject .5s ease-out}.act-cassette .reel{animation:spin 1.4s linear .1s}
+@keyframes eject{35%{transform:translateY(-9px) rotate(-3deg)}100%{transform:none}}
+.act-vinyl .disc{animation:spinslow 2.4s cubic-bezier(.2,.6,.3,1)}
+.act-mug .body{animation:nudge .45s}
+.act-mug .steam path{animation:steam 2.2s ease-out}.act-mug .steam path:nth-child(2){animation-delay:.25s}.act-mug .steam path:nth-child(3){animation-delay:.5s}
+@keyframes nudge{30%{transform:translateY(-4px)}60%{transform:translateY(0)}80%{transform:translateY(-1px)}}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}30%{opacity:.7}100%{opacity:0;transform:translateY(-12px)}}
+.act-tote .body{transform-origin:50% 100%;animation:squish .7s}
+@keyframes squish{25%{transform:scale(1.07,.9)}50%{transform:scale(.97,1.04)}75%{transform:scale(1.02,.99)}}
+.act-poster .body{transform-origin:50% 0;animation:sway 2.2s ease-out}
+@keyframes sway{15%{transform:rotate(7deg)}35%{transform:rotate(-5deg)}55%{transform:rotate(3deg)}75%{transform:rotate(-1.5deg)}}
+.act-stickers .peel{animation:peel 1.1s ease-in-out}
+@keyframes peel{35%,70%{transform:translate(10px,-8px) rotate(16deg) scale(1.08)}}
+@media(max-width:560px){.board{gap:4px;padding:0 6px}}
+@media(prefers-reduced-motion:reduce){.thing,.thing *{animation:none!important}}
+
+/* ---- YouTube player (music only; YouTube requires it visible at 200px or more) ---- */
+.amb[hidden]{display:none}
+.src-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;border:1px solid var(--line);font-size:10px;font-weight:700;color:var(--mute);vertical-align:middle}
+#yt-dock{position:fixed;right:14px;bottom:14px;z-index:22;width:min(360px,calc(100vw - 28px));background:#150f1f;border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.55);overflow:hidden}
+.yt-dock-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px 7px 12px;border-bottom:1px solid var(--line);font-size:12px}
+.yt-dock-head span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yt-dock-head small{color:var(--am);margin-left:6px;font-weight:700}
+#yt-dock-close{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--tx,#efe6dc);cursor:pointer;font-size:15px;line-height:1}
+#yt-dock-close:hover{border-color:var(--am);color:var(--am)}
+.yt-slot-frame{width:100%;aspect-ratio:16/9;min-height:200px;background:#0d0814}
+.yt-slot-frame iframe{display:block;width:100%;height:100%;border:0}
+@media(max-width:560px){#yt-dock{right:10px;bottom:10px}}
